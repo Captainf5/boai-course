@@ -8,7 +8,7 @@
 | [boai-questionnaire](boai-questionnaire/SKILL.md) | 1.4.1 | 课前调研 | 创建课前问卷，提炼学员需求，形成分析报告 |
 | [boai-kegang](boai-kegang/SKILL.md) | 1.9.1 | 课纲定制 | 沿用成熟母版，定制课程方案，生成Word、PDF或手机写稿包 |
 | [boai-case](boai-case/SKILL.md) | 1.0.0 | 案例研发 | 按学员作品选择通用业务、数据分析或台账流程，准备师生材料、三次追问与分级PK |
-| [boai-ppt](boai-ppt/SKILL.md) | 2.2.0 | 教学PPT | 用博派红母版制作课件，区分观点页和操作页，保护指定截图与原稿 |
+| [boai-ppt](boai-ppt/SKILL.md) | 2.3.0 | 教学PPT | 用博派红第二版母版与六页示例制作课件，区分观点页和操作页，保护指定截图与原稿 |
 | [boai-workbench-coach](boai-workbench-coach/SKILL.md) | 7.1.0 | 工作台创建教练 | 把重复任务做成工作台，按样本验收原型、自动处理和异常回退 |
 | [boai-recording-review](boai-recording-review/SKILL.md) | 1.1.1 | 录音复盘 | 按录音或逐字稿复盘教学，提炼案例，交给案例研发继续加工 |
 
