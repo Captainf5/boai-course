@@ -7,7 +7,7 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 with contextlib.redirect_stdout(io.StringIO()):
-    ns = runpy.run_path(str(ROOT / 'boai-zengxiao-data-case/scripts/gen_dataset_template.py'))
+    ns = runpy.run_path(str(ROOT / 'boai-case/scripts/data/gen_dataset_template.py'))
 rows = ns['data']
 assert len(rows) == 52 and all(len(row) == 12 for row in rows)
 yoy = sum(ns['rev25'].values()) / sum(ns['rev24'].values()) - 1

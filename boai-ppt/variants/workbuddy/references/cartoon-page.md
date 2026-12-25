@@ -31,8 +31,8 @@ ImageGen 角色描述（直接复用）：
 
 ### B1 信息图插画风（旧默认，已被 B2 取代，仅用户点名时用）
 参照 concept-map-sample：
-- 白底，红色 `#E8443A` 为主强调色，黑灰辅助
-- 结构：**标题（黑粗体+红色下划线）→ 副标题一句 → 中央流程/关系图 → 右侧「一句话理解」卡片 → 底部浅红底金句横幅**
+- 白底，红色 `#FA4741` 为主强调色，黑灰辅助
+- 结构：**标题（黑粗体+红色下划线）→ 副标题一句 → 中央流程/关系图 → 右侧「一句话理解」卡片**
 - 小人站左侧做引导位，带对话框气泡
 - 节点用圆角卡片+小图标，虚线/实线箭头连接
 - 中文标签清晰可读，字不要太小
@@ -41,7 +41,7 @@ ImageGen 角色描述（直接复用）：
 
 ```
 Flat vector infographic illustration, white background, 16:9.
-Main accent color red (#E8443A), black and gray supporting.
+Main accent color red (#FA4741), black and gray supporting.
 [B2变体换：Black-and-white hand-drawn sketchnote style with orange accent arrows.]
 Character: a cute chibi cartoon boy with black hair, round glasses, red jacket,
 holding a pointer, standing at the left side with a speech bubble saying "[气泡文案]".
@@ -49,7 +49,7 @@ Scene: [用一句话描述概念机制，如 "a machine labeled OCR with three i
 marked 材料/样例/产出, gears inside, outputting documents to a result tray"].
 Layout: flow from left to right, rounded cards with small icons, dashed arrows,
 Chinese labels: [列出图中需要的全部中文文案，逐个写清楚].
-Bottom: a light-red rounded banner with the Chinese sentence "[底部金句]".
+Keep the bottom clear for native editable text. No banner or page number.
 Style: clean, minimal, presentation-slide quality, high readability.
 ```
 

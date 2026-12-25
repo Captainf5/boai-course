@@ -1,0 +1,41 @@
+{
+  "case_name": "教学模拟：制造企业重大客诉决策辅助",
+  "client": "制造企业",
+  "audience": "中高层管理者",
+  "case_type": "nondata",
+  "business_question": "客户要求赔付但检测认为外伤，管理层应该如何处理？",
+  "role": "事业部管理者",
+  "frequency": "临时重大事件",
+  "artifact": [
+    "客户投诉函",
+    "检测报告",
+    "现场调查"
+  ],
+  "benchmark_output": "模拟处理意见",
+  "inputs": [
+    "客户函",
+    "调查报告",
+    "检测报告",
+    "现场照片"
+  ],
+  "rules": [
+    "客诉处理管理规定",
+    "双质保方案"
+  ],
+  "evidence": [
+    "检测结果",
+    "现场事实"
+  ],
+  "real_result": "最终处理/技术调查结论",
+  "conflict": "客户认为产品质量问题，但检测倾向外部损伤；制度条款存在适用条件",
+  "expected_output": "重大客诉决策辅助单",
+  "safety_boundaries": [
+    "责任、赔付、延保、对外口径必须人工裁决"
+  ],
+  "file_types": [
+    "docx",
+    "pdf",
+    "png"
+  ],
+  "source": "教学模拟"
+}

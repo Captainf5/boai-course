@@ -19,7 +19,7 @@ sed -i "s/博派AI/博AI/g" slides/*.slide
 
 ```bash
 bash scripts/batch_upsert.sh "<项目目录>" "<pptx文件名>" <总页数>
-# 例：bash scripts/batch_upsert.sh "E:\Workbuddy\WBase\x\进入Agent新时代" "进入Agent新时代.pptx" 64
+# 例：bash scripts/batch_upsert.sh "./进入Agent新时代" "进入Agent新时代.pptx" 64
 ```
 
 脚本逻辑：逐页 lint → 失败即中断打印页码 → 全过后逐页 `upsert-dsl --page-index` 原位替换 → 写 update_log.txt。

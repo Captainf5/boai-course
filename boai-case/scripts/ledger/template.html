@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>模拟贸易企业 · 台账自动化实训台</title>
+<style>
+:root{
+  --red:#B01F24; --red-d:#8a1619; --red-l:#fdeceb;
+  --ink:#1c1917; --ink2:#57534e; --ink3:#8b8681;
+  --bg:#f5f3f0; --card:#ffffff; --line:#e3ded8;
+  --ok:#0f7a4d; --ok-l:#e8f5ef;
+  --warn:#b45309; --warn-l:#fff7e6;
+  --danger:#c0392b; --danger-l:#fdeceb;
+  --info:#1d5fa8; --info-l:#eaf2fb;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+  padding:12px;padding-bottom:40px;max-width:1400px;margin:0 auto;
+}
+h1,h2,h3{margin:0;font-weight:700}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:9px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.5px;flex:0 0 auto}
+.hd-t{font-size:18px;font-weight:800;letter-spacing:-.2px}
+.hd-s{font-size:12px;color:var(--ink3);margin-top:-2px}
+.badge{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--red-l);color:var(--red-d);font-weight:600;white-space:nowrap}
+
+/* 学员切换 */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:9px 15px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:.15s;white-space:nowrap}
+.tab .n{display:block;font-size:15px;color:var(--ink);font-weight:700}
+.tab .d{display:block;font-size:11px;color:var(--ink3);font-weight:400;margin-top:1px}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+.tab.on .n,.tab.on .d{color:#fff}
+.tab.on .d{opacity:.85}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card-h h2{font-size:14px}
+.step{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.hint{font-size:11.5px;color:var(--ink3);font-weight:400;margin-left:auto;text-align:right}
+
+/* 学员信息 */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:12px}
+.who-i{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.who-i .l{font-size:10.5px;color:var(--ink3);letter-spacing:.4px;text-transform:uppercase}
+.who-i .v{font-size:13.5px;font-weight:600;margin-top:1px;line-height:1.45}
+.who-i.warn{background:var(--warn-l);border-color:#f0d9b5}
+.who-i.warn .v{color:var(--warn);font-weight:500;font-size:12.5px}
+
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:9px;padding:11px;
+  font-family:ui-monospace,"SF Mono",Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.85;
+  color:var(--ink);background:#fcfbfa;resize:vertical;outline:none}
+textarea:focus{border-color:var(--red);background:#fff}
+
+.btn{border:none;border-radius:9px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;
+  font-family:inherit;transition:.15s;background:var(--red);color:#fff}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card);color:var(--ink2);border:1px solid var(--line)}
+.btn.sm{padding:7px 13px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+
+/* 校验条 */
+.checks{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:11.5px;padding:5px 10px;border-radius:7px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.chip.d{background:var(--danger-l);color:var(--danger)}
+.chip.w{background:var(--warn-l);color:var(--warn)}
+.chip.i{background:var(--info-l);color:var(--info)}
+.chip.o{background:var(--ok-l);color:var(--ok)}
+
+/* 统计 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.st .l{font-size:11px;color:var(--ink3)}
+.st .v{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-top:1px;font-variant-numeric:tabular-nums}
+.st .u{font-size:11px;color:var(--ink3);font-weight:500;margin-left:2px}
+
+/* 表格 */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:100%}
+th{background:#faf8f6;color:var(--ink2);font-weight:700;font-size:11.5px;text-align:left;
+  padding:9px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:2}
+th.calc,td.calc{background:#fbfaf9;color:var(--ink2);font-variant-numeric:tabular-nums}
+td{padding:0;border-bottom:1px solid #f0ece7;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td input{width:100%;border:none;background:transparent;padding:8px;font-size:12.5px;font-family:inherit;
+  color:var(--ink);outline:none}
+td input:focus{background:var(--red-l);border-radius:4px}
+td.num input{text-align:right;font-variant-numeric:tabular-nums}
+td.calcv{padding:8px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+td.flag{padding:8px 6px;white-space:nowrap;font-size:11px}
+tr.new td{background:#fffdf5}
+tr.dup td{background:var(--danger-l)}
+.mk{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:600;margin-right:3px}
+.mk.d{background:#f8d7d3;color:var(--danger)}
+.mk.w{background:#ffe8c2;color:#8a5a00}
+.mk.i{background:#d8e8f8;color:var(--info)}
+.mk.o{background:#d3ecdf;color:var(--ok)}
+.del{background:none;border:none;color:var(--ink3);font-size:15px;cursor:pointer;padding:2px 6px;line-height:1}
+.del:hover{color:var(--danger)}
+
+/* 公式说明 */
+.formula{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f7f5f2;
+  border-left:3px solid var(--red);padding:8px 11px;border-radius:0 6px 6px 0;color:var(--ink2);
+  margin-top:10px;word-break:break-all;line-height:1.7}
+.formula b{color:var(--red-d)}
+
+/* 提示 */
+.tip{font-size:12px;color:var(--ink3);margin-top:8px;padding-left:2px}
+.tip b{color:var(--ink2)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:10px 20px;border-radius:9px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;font-weight:500;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  body{padding:9px}
+  .hd-t{font-size:16px}
+  .hint{display:none}
+  .card{padding:12px}
+  .st .v{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="logo">JF</div>
+  <div>
+    <div class="hd-t">台账自动化实训台</div>
+    <div class="hd-s">教学模拟 · 案例1 成交信息自动成台账 · 一期</div>
+  </div>
+  <div class="badge">多表联动</div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="who" id="who"></div>
+
+<div class="card">
+  <div class="card-h">
+    <div class="step">1</div>
+    <h2>原始成交信息</h2>
+    <div class="hint">真实的群消息就这样</div>
+  </div>
+  <textarea id="raw" spellcheck="false"></textarea>
+  <div class="row">
+    <button class="btn" id="parse">识别成台账行</button>
+    <button class="btn ghost sm" id="reset">恢复原始样例</button>
+  </div>
+  <div class="tip">不改一个字，直接丢给解析。<b>故意留着格式混乱、缺字段、包/吨混用</b>——这就是课堂要抓的坑。</div>
+</div>
+
+<div class="card">
+  <div class="card-h">
+    <div class="step">2</div>
+    <h2 id="ledger-title">台账</h2>
+    <div class="hint" id="ledger-sub"></div>
+  </div>
+  <div class="checks" id="checks"></div>
+  <div class="tw"><table id="tbl"></table></div>
+  <div class="formula" id="formula"></div>
+  <div class="row">
+    <button class="btn ghost sm" id="addrow">＋ 手工补一行</button>
+    <button class="btn ghost sm" id="export">导出 Excel</button>
+    <button class="btn ghost sm" id="exportcsv">导出 CSV</button>
+    <button class="btn ghost sm" id="clearnew">清空新增行</button>
+  </div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div id="toast"></div>
+
+__DATA__
+
+<script>
+(function(){
+var D = window.CASE_DATA;
+var cur = 0;              // 当前学员索引
+var ledger = [];          // 当前台账行（对象数组）
+var FLAGS = [];           // 每行校验标记 [{l,t}]
+var newFrom = -1;         // 本轮新增起始行
+
+/* ---------- 工具 ---------- */
+function $(s){return document.querySelector(s)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function money(v){return v==null||v===''?'':Number(v).toLocaleString('zh-CN',{maximumFractionDigits:0})}
+function num(v){var n=parseFloat(v);return isNaN(n)?null:n}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2000)}
+
+/* ---------- 解析：三套不同的账，三套不同的拆法 ---------- */
+var TON_PER_BAO = 0.05;   // 豆粕 50kg/包
+
+function matchFrom(str, list, alias){
+  // 1) 完整名命中
+  for(var i=0;i<list.length;i++){ if(str.indexOf(list[i])>=0) return list[i]; }
+  // 2) 别名命中（按列表顺序，先全量扫一遍再定位，避免串味）
+  if(alias){
+    for(var j=0;j<list.length;j++){
+      var as = alias[list[j]] || [];
+      for(var k=0;k<as.length;k++){
+        if(as[k] && str.toLowerCase().indexOf(as[k].toLowerCase())>=0) return list[j];
+      }
+    }
+    // 3) 别名反向：文本里的片段落在别名里
+    for(var m=0;m<list.length;m++){
+      var as2 = alias[list[m]] || [];
+      for(var n=0;n<as2.length;n++){
+        if(as2[n] && as2[n].toLowerCase().indexOf(str)>=0) return list[m];
+      }
+    }
+  }
+  // 4) 前缀逐级降级兜底
+  for(var d=4;d>=2;d--){
+    for(var q=0;q<list.length;q++){
+      if(list[q].slice(0,d)===str.slice(0,d)) return list[q];
+    }
+  }
+  return '';
+}
+function sub(str, list, kind, p){ return matchFrom(str, list, p.alias ? p.alias[kind] : null); }
+function parseDate(s){
+  var m = s.match(/(\d{1,2})\s*[\/\.\-月]\s*(\d{1,2})/);
+  if(m) return m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0');
+  return '';
+}
+// 剥掉日期、时间、合约号、数量段，剩下的才用来抓价格
+function cleanForPrice(s){
+  return s.replace(/(\d{1,2})\s*[\/\.\-月]\s*(\d{1,2})/g,' ')
+          .replace(/\d{1,2}\s*:\s*\d{2}/g,' ')
+          .replace(/[A-Z]{1,2}\d{4}(-\d{3})?/g,' ')
+          .replace(/\d+(?:\.\d+)?\s*(吨|t|T|包|手|公斤|kg)/g,' ')
+          .replace(/[，,。：:；;]/g,' ')
+          .replace(/\s+/g,' ');
+}
+
+/* —— 经办甲：现货采购（货 + 钱） —— */
+function parseTang(line, p){
+  var o = {_trace:[]}, t = o._trace;
+  o.date = parseDate(line) || '11/15';
+  o.cust = sub(line, p.customers, 'cust', p);
+  o.prod = sub(line, p.products, 'prod', p);
+  o.wh   = sub(line, p.warehouses, 'wh', p);
+
+  var qm = line.match(/(\d+(?:\.\d+)?)\s*(吨|t|T|包)/);
+  if(qm){
+    var v = parseFloat(qm[1]);
+    if(qm[2]==='包'){ o.qty = +(v*TON_PER_BAO).toFixed(2); t.push({l:'w',t:'包→吨 '+v+'×0.05'}); }
+    else { o.qty = v; }
+  } else { o.qty = ''; }
+
+  var rest = cleanForPrice(line);
+  var pm = rest.match(/@\s*(\d{3,5})/) || rest.match(/(\d{3,5})/);
+  o.price = pm ? parseFloat(pm[1]) : '';
+
+  if(/款到发货|先款/.test(line)) o.pay='款到发货';
+  else if(/预付\s*\d+\s*%/.test(line)) o.pay=line.match(/预付\s*\d+\s*%/)[0].replace(/\s/g,'');
+  else if(/先付\s*\d+\s*%/.test(line)) o.pay=line.match(/先付\s*\d+\s*%/)[0].replace(/\s/g,'');
+  else if(/\d+\s*天账期/.test(line)) o.pay=(line.match(/(\d+)\s*天账期/)||[])[0].replace(/\s/g,'');
+  else if(/月结/.test(line)) o.pay='月结';
+  else o.pay='';
+
+  o.note = /追加/.test(line) ? '追加单' : '';
+  if(/追加/.test(line)) t.push({l:'i',t:'追加单，判断是否合并'});
+  if(qm && qm[2]==='包') t.push({l:'i',t:'单位已换算'});
+  return {row:o};
+}
+
+/* —— 经办乙：合同执行（量 + 对账） —— */
+function parseHuang(line, p){
+  var o = {_trace:[]}, t = o._trace;
+  var cm = line.match(/([A-Z]{2}\d{4}-\d{3})/);
+  o.contract = cm ? cm[1] : '';
+  o.cust = sub(line, p.customers, 'cust', p);
+  o.prod = sub(line, p.products, 'prod', p);
+
+  var cq = line.match(/(\d+(?:\.\d+)?)\s*吨/);
+  o.cqty = cq ? parseFloat(cq[1]) : '';
+
+  var dm = line.match(/(?:已发|已执行)\s*(\d+(?:\.\d+)?)\s*吨?/);
+  o.done = dm ? parseFloat(dm[1]) : 0;
+  if(!dm) t.push({l:'w',t:'未见执行量，按0'});
+
+  var pm = line.match(/单价\s*(\d{3,5})/);
+  if(!pm){
+    var rest = cleanForPrice(line).replace(/(?:已发|已执行)\s*\d+(?:\.\d+)?/g,' ');
+    pm = rest.match(/(\d{3,5})/);
+  }
+  o.price = pm ? parseFloat(pm[1]) : '';
+
+  o.sysqty = o.done;   // 教材设定：初始与台账一致，差异由学员改
+  if(/已完结/.test(line)) t.push({l:'o',t:'合同已完结'});
+  return {row:o};
+}
+
+/* —— 经办丙：期货持仓（价 + 盈亏） —— */
+function parseLin(line, p){
+  var o = {_trace:[]}, t = o._trace;
+  o.date = parseDate(line) || '11/15';
+  o.contract = sub(line, p.products, 'prod', p);
+
+  if(/买|多/.test(line)) o.side='买';
+  else if(/卖|空/.test(line)) o.side='卖';
+  else o.side='';
+
+  var lm = line.match(/(\d+)\s*手/);
+  o.lots = lm ? parseFloat(lm[1]) : '';
+
+  var rest = cleanForPrice(line);
+  var pm = rest.match(/(\d{4,5})/);
+  o.price = pm ? parseFloat(pm[1]) : '';
+  o.settle = o.price;
+  o.todo = /平仓/.test(line) ? '已平仓，不再计敞口' : '跟踪敞口';
+  if(/平仓/.test(line)) t.push({l:'i',t:'平仓行，不计持仓'});
+  if(/追保/.test(line)) t.push({l:'w',t:'含追保线，需设预警'});
+  return {row:o};
+}
+
+var PARSERS = {tang:parseTang, huang:parseHuang, lin:parseLin};
+
+/* ---------- 动态校验（改了数就重算，不是解析时一次性） ---------- */
+function validateRow(p, r, i, all){
+  var f = (r._trace || []).slice(), has = function(l){ return f.some(function(x){return x.l===l}) };
+  var n = function(v){ var x=parseFloat(v); return isNaN(x)?0:x };
+
+  if(p.key==='tang'){
+    if(!r.cust) f.push({l:'d',t:'缺客户'});
+    if(!r.prod) f.push({l:'d',t:'缺品名'});
+    if(!n(r.qty)) f.push({l:'d',t:'缺数量'});
+    if(!n(r.price)) f.push({l:'d',t:'缺单价'});
+    if(r.cust && r.prod && n(r.qty) && n(r.price)){
+      var key = r.cust+'|'+r.prod+'|'+n(r.qty)+'|'+n(r.price);
+      var cnt = all.filter(function(x){ return !!x.cust && (x.cust+'|'+x.prod+'|'+n(x.qty)+'|'+n(x.price))===key }).length;
+      if(cnt>1) f.push({l:'d',t:'疑似重复'});
+    }
+  }
+  if(p.key==='huang'){
+    if(!r.contract) f.push({l:'d',t:'缺合同号'});
+    if(!r.cust) f.push({l:'d',t:'缺客户'});
+    if(!n(r.cqty)) f.push({l:'d',t:'缺合同量'});
+    if(!n(r.price)) f.push({l:'d',t:'缺单价'});
+    if(n(r.done) > n(r.cqty) && n(r.cqty)) f.push({l:'d',t:'超发 '+(n(r.done)-n(r.cqty))+'吨'});
+    if(n(r.done)!==n(r.sysqty)) f.push({l:'w',t:'系统差异 '+(n(r.done)-n(r.sysqty))+'吨'});
+    if(r.contract){
+      var c2 = all.filter(function(x){return x.contract===r.contract}).length;
+      if(c2>1) f.push({l:'d',t:'合同号重复'});
+    }
+  }
+  if(p.key==='lin'){
+    if(!r.contract) f.push({l:'d',t:'缺合约'});
+    if(!r.side) f.push({l:'d',t:'缺方向'});
+    if(!n(r.lots)) f.push({l:'d',t:'缺手数'});
+    if(!n(r.price)) f.push({l:'d',t:'缺成交价'});
+  }
+  // 去重标记
+  var seen={}, out=[];
+  f.forEach(function(x){ var k=x.l+x.t; if(!seen[k]){seen[k]=1;out.push(x)} });
+  return out;
+}
+
+/* ---------- 计算列 ---------- */
+function computeRow(p, r){
+  p.columns.forEach(function(c){
+    if(c.type!=='calc') return;
+    var v = 0;
+    if(c.formula==='qty*price')        v = (num(r.qty)||0)*(num(r.price)||0);
+    else if(c.formula==='cqty-done')   v = (num(r.cqty)||0)-(num(r.done)||0);
+    else if(c.formula==='cqty*price')  v = (num(r.cqty)||0)*(num(r.price)||0);
+    else if(c.formula==='done-sysqty') v = (num(r.done)||0)-(num(r.sysqty)||0);
+    else if(c.formula==='lots*10')     v = (num(r.lots)||0)*10;
+    else if(c.formula==='side_pnl'){
+      if(r.todo && r.todo.indexOf('已平仓')===0){ v = 0; }
+      else {
+        var d = (num(r.settle)||0)-(num(r.price)||0);
+        v = (r.side==='卖' ? -1 : 1) * d * (num(r.lots)||0) * 10;
+      }
+    }
+    r[c.k] = Math.round(v*100)/100;
+  });
+}
+
+/* ---------- 渲染 ---------- */
+function renderTabs(){
+  var t = $('#tabs'); t.innerHTML='';
+  D.profiles.forEach(function(p,i){
+    var b = el('div','tab'+(i===cur?' on':''));
+    b.innerHTML = '<span class="n">'+p.name+'</span><span class="d">'+p.ledger_name+'</span>';
+    b.onclick = function(){ if(i!==cur){ cur=i; loadProfile(); } };
+    t.appendChild(b);
+  });
+}
+
+function renderWho(){
+  var p = D.profiles[cur], w = $('#who'); w.innerHTML='';
+  [['部门',p.dept.replace(/ \/ /g,'/')],['岗位',p.post],['这本账叫什么',p.ledger_name]]
+    .forEach(function(x){ w.appendChild(el('div','who-i','<div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div>')); });
+  w.appendChild(el('div','who-i warn','<div class="l">他的真实痛点</div><div class="v">'+p.pain+'</div>'));
+}
+
+function mkHTML(f){
+  return (f||[]).map(function(x){return '<span class="mk '+x.l+'">'+x.t+'</span>'}).join('');
+}
+
+function renderTable(){
+  var p = D.profiles[cur], t = $('#tbl');
+  $('#ledger-title').textContent = p.ledger_name;
+  $('#ledger-sub').textContent = '共 '+ledger.length+' 行 · 灰底⚙列自动算，别手填';
+
+  FLAGS = ledger.map(function(r,i){ return validateRow(p, r, i, ledger) });
+
+  var h = '<thead><tr><th style="width:34px">#</th>';
+  p.columns.forEach(function(c){
+    h += '<th'+(c.type==='calc'?' class="calc"':'')+' style="min-width:'+c.w+'px">'+c.label+(c.type==='calc'?' ⚙':'')+'</th>';
+  });
+  h += '<th style="min-width:88px">校验</th><th style="width:34px"></th></tr></thead><tbody>';
+
+  ledger.forEach(function(r,i){
+    var cls = '';
+    if(i>=newFrom && newFrom>=0) cls='new';
+    if(FLAGS[i].some(function(f){return f.l==='d'})) cls+=' dup';
+    h += '<tr class="'+cls+'" data-i="'+i+'"><td style="padding:8px;color:#a8a29e;font-size:11px">'+(i+1)+'</td>';
+    p.columns.forEach(function(c){
+      if(c.type==='calc'){
+        var v = r[c.k];
+        var txt = c.money ? money(v) : (v===''||v==null?'':v);
+        h += '<td class="calcv">'+txt+'</td>';
+      } else {
+        h += '<td class="'+(c.type==='number'?'num':'')+'"><input data-i="'+i+'" data-k="'+c.k+'" value="'+(r[c.k]==null?'':String(r[c.k]))+'"></td>';
+      }
+    });
+    h += '<td class="flag">'+mkHTML(FLAGS[i])+'</td>';
+    h += '<td><button class="del" data-i="'+i+'">×</button></td></tr>';
+  });
+  h += '</tbody>';
+  t.innerHTML = h;
+
+  t.querySelectorAll('input').forEach(function(inp){
+    inp.oninput = function(){
+      var i=+inp.dataset.i, k=inp.dataset.k;
+      var c = p.columns.filter(function(x){return x.k===k})[0];
+      ledger[i][k] = (c.type==='number') ? (inp.value===''?'':parseFloat(inp.value)) : inp.value;
+      computeRow(p, ledger[i]);
+      var tr = t.querySelector('tr[data-i="'+i+'"]');
+      p.columns.forEach(function(cc,ci){
+        if(cc.type==='calc'){
+          var cell = tr.children[ci+1];
+          cell.textContent = cc.money ? money(ledger[i][cc.k]) : ledger[i][cc.k];
+        }
+      });
+      FLAGS[i] = validateRow(p, ledger[i], i, ledger);
+      tr.querySelector('td.flag').innerHTML = mkHTML(FLAGS[i]);
+      renderStats(); renderChecks();
+    };
+  });
+  t.querySelectorAll('.del').forEach(function(b){
+    b.onclick = function(){
+      var i=+b.dataset.i;
+      ledger.splice(i,1); FLAGS.splice(i,1);
+      if(newFrom>i) newFrom--;
+      renderTable(); renderStats(); renderChecks();
+    };
+  });
+
+  $('#formula').innerHTML = formulaText(p);
+}
+
+function formulaText(p){
+  if(p.key==='tang') return '<b>金额</b> = 数量 × 单价　　<span style="color:#8b8681">Excel：</span>=D2*E2　｜　<span style="color:#8b8681">按客户汇总：</span>=SUMIFS(F:F,B:B,"厦门甲方饲料")　｜　<span style="color:#8b8681">包→吨：</span>=4000*0.05';
+  if(p.key==='huang') return '<b>剩余</b> = 合同量 − 已执行　　<b>差异</b> = 已执行 − 系统执行　　<span style="color:#8b8681">Excel：</span>=D2-E2　｜　超发：=IF(E2>D2,"超发","")　｜　跨表带出：=XLOOKUP(A2,合同表!A:A,合同表!D:D)';
+  return '<b>吨数</b> = 手数 × 10　　<b>浮动盈亏</b> =（最新价 − 成交价）× 吨数 × 方向系数（买+1 / 卖−1）　　<span style="color:#8b8681">Excel：</span>=E2*10　｜　=IF(C2="买",1,-1)*(G2-F2)*E2　｜　平仓行不计';
+}
+
+function renderStats(){
+  var p = D.profiles[cur], s = $('#stats'); s.innerHTML='';
+  p.stats.forEach(function(x){
+    var v;
+    if(x.sum) v = ledger.reduce(function(a,r){return a+(num(r[x.k])||0)},0);
+    else v = new Set(ledger.map(function(r){return r[x.k]})).size;
+    s.appendChild(el('div','st','<div class="l">'+x.label+'</div><div class="v">'+
+      (x.money?money(Math.round(v)):Math.round(v*100)/100)+'<span class="u">'+x.unit+'</span></div>'));
+  });
+}
+
+function renderChecks(){
+  var c = $('#checks'); c.innerHTML='';
+  var cnt = {d:0,w:0,i:0,o:0};
+  (FLAGS||[]).forEach(function(f){ f.forEach(function(x){ if(cnt[x.l]!=null) cnt[x.l]++; }); });
+  if(cnt.d) c.appendChild(el('span','chip d','需处理 '+cnt.d));
+  if(cnt.w) c.appendChild(el('span','chip w','待确认 '+cnt.w));
+  if(cnt.i) c.appendChild(el('span','chip i','提示 '+cnt.i));
+  if(cnt.o) c.appendChild(el('span','chip o','已完结 '+cnt.o));
+  if(!cnt.d&&!cnt.w&&!cnt.i) c.appendChild(el('span','chip o','无异常'));
+  c.appendChild(el('span','chip o','共 '+ledger.length+' 行'));
+}
+
+/* ---------- 交互 ---------- */
+function loadProfile(){
+  var p = D.profiles[cur];
+  ledger = p.hist.map(function(r){ var o=Object.assign({},r); o._trace=[]; computeRow(p,o); return o; });
+  newFrom = -1;
+  $('#raw').value = p.raw.join('\n');
+  renderTabs(); renderWho(); renderTable(); renderStats(); renderChecks();
+}
+
+$('#parse').onclick = function(){
+  var p = D.profiles[cur], lines = $('#raw').value.split('\n').filter(function(x){return x.trim()});
+  var fn = PARSERS[p.key], added = 0;
+  newFrom = ledger.length;
+  lines.forEach(function(line){
+    var res = fn(line, p);
+    if(!res.row.cust && !res.row.prod && !res.row.contract) return;
+    computeRow(p, res.row);
+    ledger.push(res.row); added++;
+  });
+  renderTable(); renderStats(); renderChecks();
+  toast('解析出 '+added+' 行，请逐条校验红黄标');
+};
+
+$('#reset').onclick = function(){ $('#raw').value = D.profiles[cur].raw.join('\n'); };
+
+$('#addrow').onclick = function(){
+  var p = D.profiles[cur], o = {};
+  p.columns.forEach(function(c){ o[c.k] = ''; });
+  if(p.key==='tang') o.date='11/15';
+  if(p.key==='huang') o.done=0, o.sysqty=0;
+  if(p.key==='lin') o.settle=0, o.todo='跟踪敞口';
+  computeRow(p,o);
+  o._trace=[];
+  ledger.push(o);
+  renderTable(); renderStats(); renderChecks();
+};
+
+$('#clearnew').onclick = function(){
+  if(newFrom<0){ toast('没有新增行'); return; }
+  ledger = ledger.slice(0,newFrom); FLAGS = FLAGS.slice(0,newFrom); newFrom=-1;
+  renderTable(); renderStats(); renderChecks(); toast('已清空本轮新增');
+};
+
+function tableHTML(){
+  var p = D.profiles[cur];
+  var h = '<table><tr>';
+  p.columns.forEach(function(c){ h += '<th>'+c.label+'</th>'; });
+  h += '</tr>';
+  ledger.forEach(function(r){
+    h += '<tr>';
+    p.columns.forEach(function(c){ h += '<td>'+(r[c.k]==null?'':r[c.k])+'</td>'; });
+    h += '</tr>';
+  });
+  h += '</table>';
+  return h;
+}
+function download(name, mime, content){
+  var blob = new Blob(['\ufeff'+content], {type:mime});
+  var a = el('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href)}, 1000);
+}
+$('#export').onclick = function(){
+  var p = D.profiles[cur];
+  download('教学模拟-'+p.name+'-'+p.ledger_name+'.xls',
+    'application/vnd.ms-excel;charset=utf-8',
+    '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>'+tableHTML()+'<\/body><\/html>');
+  toast('已导出，Excel 可直接打开');
+};
+$('#exportcsv').onclick = function(){
+  var p = D.profiles[cur];
+  var rows = [p.columns.map(function(c){return c.label}).join(',')];
+  ledger.forEach(function(r){
+    rows.push(p.columns.map(function(c){
+      var v = r[c.k]==null?'':r[c.k];
+      return ('"'+String(v).replace(/"/g,'""')+'"');
+    }).join(','));
+  });
+  download('教学模拟-'+p.name+'-'+p.ledger_name+'.csv','text/csv;charset=utf-8', rows.join('\r\n'));
+  toast('已导出 CSV');
+};
+
+loadProfile();
+})();
+</script>
+</body>
+</html>

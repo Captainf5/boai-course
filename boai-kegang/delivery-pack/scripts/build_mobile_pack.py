@@ -23,7 +23,7 @@ CORE_RELATIVE = [
     "references/01-三天综合办公-语言标杆.md",
     "references/LECTURER.md",
     "references/COURSE-CATALOG.md",
-    "大展宏图方法论.md",
+    "一战六步教学法.md",
 ]
 
 ROUTE_EXTRAS = {

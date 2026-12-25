@@ -23,17 +23,23 @@
 
 以线下 **1—2天工作坊** 为主，支持行业定制。官网另有“1人公司OPC × AI原生旗舰课”、企业线上直播与录播方向。[查看课程体系与合作信息](https://www.bopai.online/#courses)；具体内容、课时和报价以需求沟通为准。
 
-## 已发布的7项课程设计Skill
+## 七项课程研发 Skill
 
-| 你需要做什么 | 使用哪个Skill |
-|---|---|
-| 了解学员基础与岗位需求，形成分析报告 | [课前问卷与分析](boai-questionnaire/SKILL.md) |
-| 把需求转成具体课纲与Word/PDF | [课纲定制](boai-kegang/README.md) |
-| 设计学员材料、教练说明与验收标准 | [业务案例制作](boai-showcase/README.md) |
-| 准备标注清楚的教学模拟数据 | [教学数据案例](boai-zengxiao-data-case/README.md) |
-| 将确认后的脚本做成教学课件 | [教学PPT](boai-ppt/README.md) |
-| 从授课录音中提炼案例与改课建议 | [讲课录音复盘](boai-recording-review/SKILL.md) |
-| 检查课程是否坚持用户导向、实操与产出 | [课程价值观](boai-course-value/SKILL.md) |
+课前用调研和课纲确定学员要做的事。课堂用案例、PPT 和工作台把练习做出来。课后用录音复盘，将新发现带回下一轮备课。课程价值观贯穿全程。
+
+| Skill | 版本 | 用途 | 交付与验收 |
+|---|---|---|---|
+| [boai-course-value](boai-course-value/SKILL.md) | 1.1.0 | 课程价值观 | 用三少三多、一战六步核对学员任务、练习时间和验收依据 |
+| [boai-questionnaire](boai-questionnaire/SKILL.md) | 1.4.1 | 课前调研 | 创建课前问卷，提炼学员需求，形成分析报告 |
+| [boai-kegang](boai-kegang/SKILL.md) | 1.9.1 | 课纲定制 | 沿用成熟母版，定制课程方案，生成Word、PDF或手机写稿包 |
+| [boai-case](boai-case/SKILL.md) | 1.0.0 | 案例研发 | 按学员作品选择通用业务、数据分析或台账流程，准备师生材料、三次追问与分级PK |
+| [boai-ppt](boai-ppt/SKILL.md) | 2.2.0 | 教学PPT | 用博派红母版制作课件，区分观点页和操作页，保护指定截图与原稿 |
+| [boai-workbench-coach](boai-workbench-coach/SKILL.md) | 7.1.0 | 工作台创建教练 | 把重复任务做成工作台，按样本验收原型、自动处理和异常回退 |
+| [boai-recording-review](boai-recording-review/SKILL.md) | 1.1.1 | 录音复盘 | 按录音或逐字稿复盘教学，提炼案例，交给案例研发继续加工 |
+
+**第一次试用**　“用 boai-case 把这份招聘台账做成一场练习。先让学员找出重复催评，再换一份已回复记录验证是否停催。给我首轮材料、三次追问、教练答案和前后对照。”
+
+[同题练习](examples/weekly-report-pcr.md) · [说、问、定速查手册](https://github.com/Captainf5/Agent-Skill/blob/main/bobo-prompt-master/references/field-guide.md) · [查看版本与验证边界](VERSIONS.md)
 
 ## 把抽象概念，变成看得见的操作
 

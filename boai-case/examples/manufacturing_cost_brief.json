@@ -1,0 +1,36 @@
+{
+  "case_name": "教学模拟：制造企业多基地制造成本诊断",
+  "client": "制造企业",
+  "audience": "管理者",
+  "case_type": "data",
+  "business_question": "哪个基地最值得管理层继续追查，为什么？",
+  "role": "制造/事业部负责人",
+  "artifact": "多基地制造成本Excel",
+  "benchmark_output": "成本诊断单",
+  "inputs": [
+    "成本明细",
+    "基地背景"
+  ],
+  "rules": [
+    "成本口径"
+  ],
+  "evidence": [
+    "产量",
+    "检修",
+    "产品结构"
+  ],
+  "conflict": "高成本不等于管理差",
+  "expected_output": "多基地制造成本诊断单",
+  "safety_boundaries": [
+    "数据脱敏"
+  ],
+  "data_dictionary": true,
+  "yoy_baseline": false,
+  "business_events": true,
+  "cost_parameters": true,
+  "reason_detail": false,
+  "file_types": [
+    "xlsx"
+  ],
+  "source": "教学模拟"
+}

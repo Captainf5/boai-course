@@ -1,0 +1,45 @@
+{
+  "case_name": "教学模拟：某地区运营商线上营销分析",
+  "client": "某地区运营商",
+  "audience": "运营人员/运营管理人员",
+  "case_type": "mixed",
+  "business_question": "预算不增加，下一周期的钱投哪里，才能让有效收益最大化？",
+  "role": "在线运营负责人",
+  "frequency": "月度",
+  "artifact": [
+    "营销Excel",
+    "当前运营看板"
+  ],
+  "benchmark_output": "真实运营复盘/下一周期资源配置结果",
+  "inputs": [
+    "营销Excel",
+    "指标字典",
+    "活动复盘PPT"
+  ],
+  "rules": [
+    "预算上限",
+    "ROI/CPA口径"
+  ],
+  "evidence": [
+    "活动事件日志",
+    "问题原因明细"
+  ],
+  "real_result": "待甲方补充",
+  "conflict": "点击率上涨但7日有效率下降；转化高但成本高",
+  "expected_output": "线上营销资源配置建议",
+  "safety_boundaries": [
+    "用户数据脱敏",
+    "内部API需正式权限"
+  ],
+  "data_dictionary": true,
+  "yoy_baseline": true,
+  "business_events": true,
+  "cost_parameters": true,
+  "reason_detail": true,
+  "api_docs": false,
+  "file_types": [
+    "xlsx",
+    "pptx"
+  ],
+  "source": "教学模拟"
+}

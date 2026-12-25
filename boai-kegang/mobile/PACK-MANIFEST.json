@@ -1,30 +1,30 @@
 {
   "name": "boai-kegang-mobile-packs",
-  "version": "v1.8.2",
+  "version": "v1.9.1",
   "reference_basis": "outputs/catalog",
   "basis_sha256": "0b1091a638e39e32505962aafd1ab8ea4caae49c34ab6acfd3b13dd5e196ee8d",
   "layout_basis_sha256": "fbb66cadaabc9316c2c9feeebd362ada157ff7dfb391c0f2f6d5d04345ba8054",
   "packs": {
     "博AI课纲-手机核心规则包.md": {
       "key": "core",
-      "characters": 23758,
-      "sha256": "f3b3eea9a68b6559c657c2f54cd4acaea550dec9a0ef0bf5f0234b35a292ee60",
+      "characters": 22392,
+      "sha256": "13d2c67e34dc2aec19ee30170a5db06a1d2e791b14b8706d59423778d9404692",
       "sources": [
         {
           "path": "SKILL.md",
-          "sha256": "3e97852b71e86c38af682c8c2e9c516c7973497c861dacad40c8dd4f9e5e9ce1"
+          "sha256": "6f3396af526b2e9b2dfc9c1ed27d8ff274dac15d0b2456dab41d80bf55817584"
         },
         {
           "path": "WORKFLOW.md",
-          "sha256": "ba1ba9f2be5839a21d06b1b0f2800f98b7d8ef64b2c5ffb7aa654b2fb4e587d1"
+          "sha256": "84f770bcd5b97bc22e1d5cec0c1cc82c5cddb5dbb4ade5c7a0fbbf0d3e1b2199"
         },
         {
           "path": "OUTPUT-FORMAT.md",
-          "sha256": "c8b4c3e368bf286e03cb70aa3a1c8a8057358615b9a62c50f0ab6008f3b64860"
+          "sha256": "3a5eeb2b97d00b4fff3fb7ba55958d74352b6e7edd238e172307914386c7579a"
         },
         {
           "path": "CHECKLIST.md",
-          "sha256": "2d0174f4d9bbafb2053f3407efcc4fd2304363223a7440d85dbaeba8396dcab9"
+          "sha256": "dfb0c4214d7477d361da5bd53c8e1fbd10f3cad19ea28b439a7442930be40f0b"
         },
         {
           "path": "references/CURRENT-COURSE-PACK.md",
@@ -32,11 +32,11 @@
         },
         {
           "path": "references/STYLE-BENCHMARK.md",
-          "sha256": "b00849976d8190b0c74370844f4cc6465c722de0ddc57f4b8b4bbd2ad10ec7c6"
+          "sha256": "f7fb3170e8e1149543d532cb2884721ed23103d354badacc92aa1c8082e2ebcd"
         },
         {
           "path": "references/01-三天综合办公-语言标杆.md",
-          "sha256": "fb743e1e449eaf2f062a6d968d0dc14b7d66296c64551cd558751845e17ef9cc"
+          "sha256": "f0acc98db1a8e71d2350fc2a43aba858c59a5036552f95f24584d7f3c9eefe8f"
         },
         {
           "path": "references/LECTURER.md",
@@ -47,15 +47,15 @@
           "sha256": "f5a24c0a0857b2c3bc67a3df4555cf82d7e25f58940abb5d927817ff49a84383"
         },
         {
-          "path": "大展宏图方法论.md",
-          "sha256": "29be671738ff6e4c65e25068439951e60693605f75c7ecd83ddae9712cffad41"
+          "path": "一战六步教学法.md",
+          "sha256": "962a24a3161066e5b4b62fb9fb8433096c494bef7d8c8616869eadeec076c163"
         }
       ]
     },
     "博AI课纲-手机参考包-通用办公与管理.md": {
       "key": "office-management",
-      "characters": 25084,
-      "sha256": "5d1f4b176c4afed3fdf6f7edf8193a845115bb825b4cd45c5cbb0041c0ef1016",
+      "characters": 25065,
+      "sha256": "f93ada4535d0359f133c4810ac670bd7b43dec7d1c5deab57294a37004eeaef9",
       "sources": [
         {
           "path": "outputs/catalog/博AI增效-1D-10倍职场办公_6X畅销版.md",
@@ -83,14 +83,14 @@
         },
         {
           "path": "references/08-HR与WorkBuddy-两天.md",
-          "sha256": "67463b70607aab713fc0f56e23507e0e043ccd73cc6a323d23cfb5d8ab36d683"
+          "sha256": "3b47bf1bfbbc71cf8f269e5dfd89ddef48065cfb66767d50e3fe271b33403ef7"
         }
       ]
     },
     "博AI课纲-手机参考包-营销增长与智能体.md": {
       "key": "marketing-agent",
       "characters": 13260,
-      "sha256": "3a6c7268c608b261e5c29554a8b9e04f69a7b56faff8cd45db0cefbe6168f919",
+      "sha256": "e38a42f80c77394aade1b9d26347046ac17c2a430991b956d17b67e4c9569718",
       "sources": [
         {
           "path": "outputs/catalog/博AI增效-1D-10倍AI营销引擎_6X极速版.md",
@@ -113,7 +113,7 @@
     "博AI课纲-手机参考包-行业专项.md": {
       "key": "industry",
       "characters": 23766,
-      "sha256": "81b50f31ef637482b1ce55eaf84befc18b98b9dc06344b5e7bbc68d6c6c84d5c",
+      "sha256": "ad6cf9b75760846b3e34436f50071e7e5a7f8030b3a750ff5aa945d4228426ad",
       "sources": [
         {
           "path": "outputs/catalog/博AI增效-1D-电网AI办公增效实战_6X垂直版.md",
@@ -143,24 +143,24 @@
     },
     "博AI课纲-手机加载包.md": {
       "key": "full",
-      "characters": 105029,
-      "sha256": "ddd5619554608d874d241f05ab4fb09f86eb7023c6d273b3d32e4f6225ea5d2a",
+      "characters": 103492,
+      "sha256": "278be9423feb6a449ed05b90dd06be360bafbcb0df198c9ced2233d8783363b4",
       "sources": [
         {
           "path": "SKILL.md",
-          "sha256": "3e97852b71e86c38af682c8c2e9c516c7973497c861dacad40c8dd4f9e5e9ce1"
+          "sha256": "6f3396af526b2e9b2dfc9c1ed27d8ff274dac15d0b2456dab41d80bf55817584"
         },
         {
           "path": "WORKFLOW.md",
-          "sha256": "ba1ba9f2be5839a21d06b1b0f2800f98b7d8ef64b2c5ffb7aa654b2fb4e587d1"
+          "sha256": "84f770bcd5b97bc22e1d5cec0c1cc82c5cddb5dbb4ade5c7a0fbbf0d3e1b2199"
         },
         {
           "path": "OUTPUT-FORMAT.md",
-          "sha256": "c8b4c3e368bf286e03cb70aa3a1c8a8057358615b9a62c50f0ab6008f3b64860"
+          "sha256": "3a5eeb2b97d00b4fff3fb7ba55958d74352b6e7edd238e172307914386c7579a"
         },
         {
           "path": "CHECKLIST.md",
-          "sha256": "2d0174f4d9bbafb2053f3407efcc4fd2304363223a7440d85dbaeba8396dcab9"
+          "sha256": "dfb0c4214d7477d361da5bd53c8e1fbd10f3cad19ea28b439a7442930be40f0b"
         },
         {
           "path": "references/CURRENT-COURSE-PACK.md",
@@ -168,11 +168,11 @@
         },
         {
           "path": "references/STYLE-BENCHMARK.md",
-          "sha256": "b00849976d8190b0c74370844f4cc6465c722de0ddc57f4b8b4bbd2ad10ec7c6"
+          "sha256": "f7fb3170e8e1149543d532cb2884721ed23103d354badacc92aa1c8082e2ebcd"
         },
         {
           "path": "references/01-三天综合办公-语言标杆.md",
-          "sha256": "fb743e1e449eaf2f062a6d968d0dc14b7d66296c64551cd558751845e17ef9cc"
+          "sha256": "f0acc98db1a8e71d2350fc2a43aba858c59a5036552f95f24584d7f3c9eefe8f"
         },
         {
           "path": "references/LECTURER.md",
@@ -183,8 +183,8 @@
           "sha256": "f5a24c0a0857b2c3bc67a3df4555cf82d7e25f58940abb5d927817ff49a84383"
         },
         {
-          "path": "大展宏图方法论.md",
-          "sha256": "29be671738ff6e4c65e25068439951e60693605f75c7ecd83ddae9712cffad41"
+          "path": "一战六步教学法.md",
+          "sha256": "962a24a3161066e5b4b62fb9fb8433096c494bef7d8c8616869eadeec076c163"
         },
         {
           "path": "outputs/catalog/博AI增效-1D-10倍职场办公_6X畅销版.md",
@@ -268,39 +268,39 @@
         },
         {
           "path": "references/02-职场办公-经典母版.md",
-          "sha256": "5e0b5a2adba612a9aa21a5c6ab8baf89876bfa9c1089ae93247edd3945da429f"
+          "sha256": "b56eebcbc5f5a91b4b893e9b3bc30148d25cf704538447f044a5a6c23f7ddd51"
         },
         {
           "path": "references/03-营销内容-经典母版.md",
-          "sha256": "e1baa69a12ac9869ca749b27799dea601dd29be7faa12ba3ca820a818693cd19"
+          "sha256": "e39b8f4f594cb380952e9ee24a823ee89f9077dda8884b54047a17b00b167fdf"
         },
         {
           "path": "references/04-业务智能体-一天母版.md",
-          "sha256": "7de6b0b2f6def9f8739bc6b1158fd6f54ce45a94bf638c4823f561850a9d5942"
+          "sha256": "4e9f9c43328ac907728ba6241729443c24e843327d71b99bb368729f28dca19e"
         },
         {
           "path": "references/05-业务智能体-两天母版.md",
-          "sha256": "a9d2ca5b00f54999a0fb27978cea0c27d64936304f7ae01497e87521b1a6df38"
+          "sha256": "78d2f7eee75bc58574c9853b583de74297130f01bfc876137a091c093778dbb6"
         },
         {
           "path": "references/06-WorkBuddy-数字员工.md",
-          "sha256": "1904db2871e2e1a35b6c17c6198f211f3a8201030b3e76c615510ebc2153429d"
+          "sha256": "cec26a5b5bab53ecbcbf05291a5a2380f3134b54723e6db1da889d433cece004"
         },
         {
           "path": "references/07-办公与WorkBuddy-两天.md",
-          "sha256": "aaf15da0e71db95ff2ca9e600f9aa703400b708258d174fb76f5712375080f46"
+          "sha256": "f898628c0dd0004e7a371d9644fdf84fdad6724bcb497961e63bd822aaf37dca"
         },
         {
           "path": "references/08-HR与WorkBuddy-两天.md",
-          "sha256": "67463b70607aab713fc0f56e23507e0e043ccd73cc6a323d23cfb5d8ab36d683"
+          "sha256": "3b47bf1bfbbc71cf8f269e5dfd89ddef48065cfb66767d50e3fe271b33403ef7"
         },
         {
           "path": "references/09-办公数据分析-一天.md",
-          "sha256": "f748c5474bafde16b60277bc72aba25a6a8af114ce44d290fb7d3fd4d7432315"
+          "sha256": "9574ec0499d1422e53ba79783e62c4444db6d9382fbeac44390f8aa358104e8b"
         },
         {
           "path": "references/10-管理者-AI应用.md",
-          "sha256": "39d287ee14669d21110302984b10ec1af0fb79841c136e1cac08c209a9444b4d"
+          "sha256": "eb1fd2ac92669292c307ce5e671e1822de63ed9bf5bfe7c325245a1c57df2057"
         }
       ]
     }

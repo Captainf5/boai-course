@@ -16,7 +16,7 @@ CORE = [
     "OUTPUT-FORMAT.md",
     "CHECKLIST.md",
     "EXAMPLES.md",
-    "大展宏图方法论.md",
+    "一战六步教学法.md",
     "CROSS-PLATFORM.md",
     "MOBILE-WORKFLOW.md",
     "MOBILE-PARITY-TEST.md",

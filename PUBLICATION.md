@@ -1,5 +1,13 @@
 # GitHub发布与验证
 
+## 2026-12-25 七件套
+
+[当前版本与适用边界](VERSIONS.md) · [课程自动检查](https://github.com/Captainf5/boai-course/actions/workflows/validate-course-suite.yml) · [课纲打包和回归检查](https://github.com/Captainf5/boai-course/actions/workflows/validate-skill.yml)
+
+本地核对课纲手机包与完整包、问卷和录音适配、四类教学实操、模拟数据与工作台回归样本。实际客户交付、外部授权和课堂学习效果另行核验。历史记录中的旧版本与旧名称只对应当时的提交。
+
+## 历史记录
+
 核对日期：2026-11-02（北京时间）。七项课程设计Skill已发布；独立数据分析与日常提示词优化不纳入本合集。
 
 已验证的源码提交：`f39937190a8e96fd82d7835a0b87179cd1aa8f91`。

@@ -42,6 +42,15 @@ REQUIRED_SECTIONS = [
     "培训准备",
 ]
 MODULE_FIELDS = ["关键词：", "讲解要点：", "演示：", "学员练习：", "产出物："]
+CLIENT_LABELS = {
+    "本课程说明": "课程说明",
+    "课程产出": "培训成果",
+    "课后准备": "课后应用建议",
+    "讲解要点：": "应用要点：",
+    "演示：": "案例示范：",
+    "学员练习：": "实操任务：",
+    "产出物：": "实操成果：",
+}
 OPC_TITLE = "# 博AI增效-OPC实战工作坊"
 COURSE_TITLE_RE = re.compile(
     r"^# 【博AI增效-(?P<duration>(?:[1-9]\d*D|(?:[1-9]\d*(?:\.\d+)?|0\.\d+)H))】(?P<course_name>.+)$"
@@ -103,7 +112,8 @@ def validate_course_markdown(content: str) -> dict:
 
     headings = []
     for section in REQUIRED_SECTIONS:
-        match = re.search(rf"^##\s+[^\n]*{re.escape(section)}\s*$", content, re.M)
+        labels = "|".join(map(re.escape, (section, CLIENT_LABELS.get(section, section))))
+        match = re.search(rf"^##\s+[^\n]*(?:{labels})\s*$", content, re.M)
         if not match:
             raise ValueError(f"课纲缺少必要章节：{section}")
         headings.append(match.start())
@@ -121,6 +131,8 @@ def validate_course_markdown(content: str) -> dict:
         positions = []
         for field in MODULE_FIELDS:
             position = block.find(field)
+            if position < 0 and field in CLIENT_LABELS:
+                position = block.find(CLIENT_LABELS[field])
             if position < 0:
                 raise ValueError(f"{match.group(0)} 缺少字段：{field}")
             positions.append(position)

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><!--TITLE--></title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.78 "Microsoft Yahei","PingFang SC",sans-serif;color:#1f2329;background:#fff}
+main{max-width:1120px;margin:auto;padding:54px 48px 100px;overflow-wrap:anywhere}h1,h2,h3{line-height:1.4;letter-spacing:.01em}h1{font-size:31px;margin:0 0 8px}h2{margin:36px 0 15px;font-size:23px}h3{font-size:19px;margin:23px 0 10px}.source{font-size:14px;color:#646a73;margin:0 0 24px}blockquote{border-left:3px solid #3370ff;padding:2px 0 2px 16px;margin:20px 0;color:#454b54;font-size:17px}aside{background:#f2f6ff;border:1px solid #dce6fc;border-radius:9px;margin:17px 0;padding:14px 18px}aside:first-of-type{background:#fff8e9;border-color:#f6e6bf}aside b{display:block;margin:0 0 3px}.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:#f1f3f6;border-radius:5px;font:14px/1.6 "Microsoft Yahei",sans-serif;padding:4px 10px}.files{display:flex;align-items:baseline;gap:18px;margin:14px 0}.files b{flex:none}
+a{color:#245bdb;text-decoration:none}a:hover{text-decoration:underline}.scroll{overflow:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.72;table-layout:fixed}th,td{padding:13px 15px;border:1px solid #dfe2e7;vertical-align:top;text-align:left}th{background:#f4f5f7;font-weight:600}.contrast th:first-child{background:#fff1ee}.contrast th+th{background:#e5f7ef}.contrast td:first-child{color:#6b3b34}.contrast td+td{color:#115942}.sum{font-size:18px;font-weight:600}
+.report th:nth-child(2){width:55%}.flow th:nth-child(1){width:15%}.flow th:nth-child(3){width:41%}.skill th:first-child{width:23%}.command{display:flow-root}pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:inherit;margin:0}button{float:right;border:1px solid #bbcffb;border-radius:6px;background:white;font-family:inherit;font-size:13px;line-height:1.6;padding:4px 9px;color:#1b50bf;cursor:pointer;margin:0 0 6px 12px}button:hover{background:#ecf2ff}img{max-width:100%;display:block;margin:12px auto}
+@media(max-width:760px){main{padding:24px 16px 52px}h1{font-size:24px}h2{font-size:20px}body{font-size:15px}.files{display:block}aside{padding:12px}.report,.flow,.skill,.sample{display:block}.report thead,.flow thead,.skill thead,.sample thead{display:none}table:not(.contrast) tbody,table:not(.contrast) tr,table:not(.contrast) td{display:block;width:100%}table:not(.contrast) tr{margin:0 0 12px;border:1px solid #dfe2e7;border-radius:7px}table:not(.contrast) td{border:none;border-top:1px solid #e4e7ed}table:not(.contrast) td:first-child{background:#f4f5f7;border:none}td[data-field]::before{content:attr(data-field);display:block;font-size:12px;color:#646a73;font-weight:600}.contrast td,.contrast th{font-size:14px;padding:8px}button{padding:5px 9px}}@media(max-width:360px){main{padding:18px 12px}th,td{padding:10px}}
+@media print{button{display:none}main{padding:0}.scroll{overflow:visible}tr,aside{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body><main>
+<!--CASE-->
+</main>
+<script>
+for(const t of document.querySelectorAll('table:not(.contrast)')){const cols=[...t.querySelectorAll('th')].map(e=>e.textContent);for(const row of t.tBodies[0].rows)[...row.cells].forEach((cell,i)=>cell.dataset.field=cols[i]);}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const p=b.nextElementSibling;
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent='已复制'}
+ catch{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);b.textContent='已选中，请复制'}
+ setTimeout(()=>b.textContent='复制指令',2400)
+})
+</script></body></html>

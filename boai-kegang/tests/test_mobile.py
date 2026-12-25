@@ -80,6 +80,18 @@ class MobileInputTests(unittest.TestCase):
         self.assertGreater(checks["modules"], 0)
         self.assertEqual(checks["modules"], checks["schedule_rows"])
 
+    def test_client_labels_preserve_module_requirements(self):
+        text, _ = cloud.issue_markdown(self.event())
+        original = cloud.validate_course_markdown(text)
+        for old, new in zip(
+            ("本课程说明", "课程产出", "课后准备", "讲解要点：", "演示：", "学员练习：", "产出物："),
+            ("课程说明", "培训成果", "课后应用建议", "应用要点：", "案例示范：", "实操任务：", "实操成果："),
+        ):
+            text = text.replace(old, new)
+        self.assertEqual(cloud.validate_course_markdown(text), original)
+        with self.assertRaisesRegex(ValueError, "缺少字段"):
+            cloud.validate_course_markdown(text.replace("实操成果：", "", 1))
+
     def test_rejects_missing_module_field(self):
         text, _ = cloud.issue_markdown(self.event())
         with self.assertRaisesRegex(ValueError, "缺少字段"):

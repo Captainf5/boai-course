@@ -18,7 +18,7 @@
 - 两天版：[完整课纲](outputs/catalog/博AI增效-2D-10倍职场办公_6X畅销版.md)
 - 一天版围绕一个岗位任务，练习个性化设置、Skill、连接器、专家团与自动化；两天版保留文档、数据、图文视频、PPT及HTML实操。每章先列关键词，成果统一整理为岗位AI工作台。
 - [Skill入口](SKILL.md)、[课程参考体系](references/README.md)、[表达与排版标杆](references/STYLE-BENCHMARK.md)
-- [课程研发方法](大展宏图方法论.md)、[交付检查表](CHECKLIST.md)
+- [一战六步教学法](一战六步教学法.md)、[教练备课卡与短视频示例（第7节）](EXAMPLES.md)、[交付检查表](CHECKLIST.md)
 - [本次实测与验收范围](VERIFICATION.md)：手机与电脑使用同一份固定版式PDF，实际页数与检查结果见记录。
 
 ## 手机怎么用

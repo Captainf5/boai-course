@@ -1,17 +1,20 @@
-# 发行版本与验收边界
+# 博AI课程研发七件套
 
-发行整理日期：2026-11-02。GitHub源码发布与SkillHub上架分别记录；当前不宣称SkillHub已上架。
+2026-12-25 更新
 
-| Skill | 版本 | 已有依据 | 使用边界 |
+| Skill | 版本 | 用途 | 交付与验收 |
 |---|---|---|---|
-| boai-course-value | 1.0.0 | 已用于课程设计与10月教学复盘 | 价值观核对不等于学习效果实测 |
-| boai-kegang | 1.8.2 | 含两端有效规则、完整Word资源和手机包；修复手机合并包相对链接并增加回归检查 | 新仓库云端流程需以Actions运行结果验收 |
-| boai-questionnaire | 1.4.1 | 问卷路由与分析脚本；有飞书、双端HTML及邮件模拟闭环记录 | 各下载者需自有飞书、归藏PPT和发信权限；不自带后台消息服务 |
-| boai-ppt | 2.1.0 | 将Codex与WorkBuddy两套现有实现封装为可移植入口 | 本次不是两端PPT制作效果对照试验 |
-| boai-showcase | 3.2.1 | 学员版/教练版案例流程及已有基准用例 | 真实业务结论须由实际材料支持 |
-| boai-zengxiao-data-case | 1.0.0 | 教学模拟数据规则与生成脚本 | 不替代真实经营分析；每次生成后复算答案 |
-| boai-recording-review | 1.1.0 | Get笔记只读适配；已完成一次13段逐字稿、六日授课的真实复盘 | 未逐秒听审，不据此断言学员掌握率 |
+| [boai-course-value](boai-course-value/SKILL.md) | 1.1.0 | 课程价值观 | 用三少三多、一战六步核对学员任务、练习时间和验收依据 |
+| [boai-questionnaire](boai-questionnaire/SKILL.md) | 1.4.1 | 课前调研 | 创建课前问卷，提炼学员需求，形成分析报告 |
+| [boai-kegang](boai-kegang/SKILL.md) | 1.9.1 | 课纲定制 | 沿用成熟母版，定制课程方案，生成Word、PDF或手机写稿包 |
+| [boai-case](boai-case/SKILL.md) | 1.0.0 | 案例研发 | 按学员作品选择通用业务、数据分析或台账流程，准备师生材料、三次追问与分级PK |
+| [boai-ppt](boai-ppt/SKILL.md) | 2.2.0 | 教学PPT | 用博派红母版制作课件，区分观点页和操作页，保护指定截图与原稿 |
+| [boai-workbench-coach](boai-workbench-coach/SKILL.md) | 7.1.0 | 工作台创建教练 | 把重复任务做成工作台，按样本验收原型、自动处理和异常回退 |
+| [boai-recording-review](boai-recording-review/SKILL.md) | 1.1.1 | 录音复盘 | 按录音或逐字稿复盘教学，提炼案例，交给案例研发继续加工 |
 
-发布适配只处理资源位置、README、公开边界和入口，不重新定义已确认课程规则。旧课纲仓库保留历史资料，新合集是后续课程设计Skill的发行入口。
+## 使用边界
 
-通用数据分析和日常提示词优化为独立产品，不列入这七项。周报PCR案例是待试讲教学设计，所用记录全部为模拟。
+- 问卷回收、飞书写入、邮件发送与录音获取取决于使用者的授权。公开包不含客户原件、个人配置或账号凭据。
+- 课纲提供电脑端完整包和手机写稿包。云端排版需要对应工作流，使用前请核对资料可见范围。
+- 工作台示例与教学案例使用模拟数据。能运行练习不代表已接入实际业务。PPT 的两套实现按当前宿主选择。
+- 日常提示词使用独立的 [BOBO 提示词大师](https://github.com/Captainf5/Agent-Skill/tree/main/bobo-prompt-master)。[同题练习](examples/weekly-report-pcr.md)演示如何用说、问、定完成一份周报。
